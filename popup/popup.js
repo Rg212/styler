@@ -318,14 +318,28 @@
   // ===========================================
 
   function saveAndApply() {
-    // Save to storage
-    chrome.storage.local.set({
+    var updates = {
       activeTheme: currentThemeId,
       customSettings: currentSettings
-    }, function() {
-      // Send message to content script
-      sendThemeToContent(currentSettings);
-    });
+    };
+
+    // If override is active, update the override instead of the global theme
+    if (overrideActive && currentHost) {
+      chrome.storage.local.get(['perSiteOverrides'], function(result) {
+        var overrides = result.perSiteOverrides || {};
+        overrides[currentHost] = { activeTheme: currentThemeId };
+
+        updates.perSiteOverrides = overrides;
+
+        chrome.storage.local.set(updates, function() {
+          sendThemeToContent(currentSettings);
+        });
+      });
+    } else {
+      chrome.storage.local.set(updates, function() {
+        sendThemeToContent(currentSettings);
+      });
+    }
   }
 
   function sendThemeToContent(settings) {

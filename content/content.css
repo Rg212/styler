@@ -47,8 +47,24 @@ body {
 
 /* Ensure main chat containers have semi-transparent backgrounds
    so the background image bleeds through */
-main, [role="main"], .flex-1, .overflow-hidden {
+main, [role="main"], .flex-1, .overflow-hidden, .bg-token-main-surface-primary,
+.at-site-chatgpt .bg-token-main-surface-primary {
   background-color: transparent !important;
+}
+
+/* Custom Scrollbar styling */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--at-bg-color);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--at-accent-color);
+  border-radius: 10px;
+  border: 3px solid var(--at-bg-color);
 }
 
 /* Textareas and input fields */
@@ -112,9 +128,18 @@ textarea, input[type="text"], [contenteditable="true"] {
 
 /* Top bar / Header */
 .at-site-chatgpt div[class*="sticky"],
-.at-site-chatgpt header {
-  background-color: rgba(0, 0, 0, 0.2) !important;
-  backdrop-filter: blur(10px);
+.at-site-chatgpt header,
+.at-site-chatgpt .sticky {
+  background-color: rgba(0, 0, 0, 0.3) !important;
+  backdrop-filter: blur(12px) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Code blocks ChatGPT */
+.at-site-chatgpt .bg-token-main-surface-secondary,
+.at-site-chatgpt pre {
+  background-color: rgba(0, 0, 0, 0.4) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
 }
 
 /* ---------------------------------------

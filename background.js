@@ -62,7 +62,7 @@ var FALLBACK_THEMES = [
  * Loads themes from themes.json, falls back to FALLBACK_THEMES
  */
 function initializeDefaults() {
-  chrome.storage.local.get(['activeTheme', 'customSettings', 'themes'], function(result) {
+  chrome.storage.local.get(['activeTheme', 'customSettings', 'themes', 'perSiteOverrides'], function(result) {
     var updates = {};
 
     // Set default customSettings if not present
