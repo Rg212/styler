@@ -76,13 +76,50 @@
   // ===========================================
 
   function loadSettings() {
-    chrome.storage.local.get(['activeTheme', 'customSettings', 'themes'], function(result) {
+    chrome.storage.local.get(['activeTheme', 'customSettings', 'themes', 'perSiteOverrides'], function(result) {
       themes = result.themes || [];
-      currentThemeId = result.activeTheme || 'default';
-      currentSettings = result.customSettings || {};
+      var globalThemeId = result.activeTheme || 'kawaii-pink';
+      var globalSettings = result.customSettings || {};
+      var overrides = result.perSiteOverrides || {};
 
-      renderPresets();
-      populateControls(currentSettings);
+      // Get current hostname from active tab URL to check for override
+      chrome.tabs.query({ active: true, currentWindow: true }, function(tabs) {
+        if (tabs && tabs.length > 0) {
+          var url = tabs[0].url || '';
+          currentHost = extractHostname(url);
+
+          if (currentHost && overrides[currentHost]) {
+            overrideActive = true;
+            currentThemeId = overrides[currentHost].activeTheme || globalThemeId;
+          } else {
+            overrideActive = false;
+            currentThemeId = globalThemeId;
+          }
+
+          // If current theme is a preset, load its settings
+          var theme = themes.find(function(t) { return t.id === currentThemeId; });
+          if (theme) {
+            currentSettings = JSON.parse(JSON.stringify(globalSettings));
+            if (theme.colors) {
+              currentSettings.bgColor = theme.colors.bgColor || currentSettings.bgColor;
+              currentSettings.textColor = theme.colors.textColor || currentSettings.textColor;
+              currentSettings.accentColor = theme.colors.accentColor || currentSettings.accentColor;
+              currentSettings.chatBgColor = theme.colors.chatBgColor || currentSettings.chatBgColor;
+            }
+            if (theme.fontFamily) currentSettings.fontFamily = theme.fontFamily;
+            if (theme.bgOpacity !== undefined) currentSettings.bgOpacity = theme.bgOpacity;
+            if (theme.bubbleStyle) currentSettings.bubbleStyle = theme.bubbleStyle;
+            if (theme.backgroundImage !== undefined) currentSettings.backgroundImage = theme.backgroundImage;
+          } else {
+            currentSettings = globalSettings;
+            currentThemeId = 'default';
+          }
+
+          renderPresets();
+          populateControls(currentSettings);
+          updateOverrideUI();
+        }
+      });
     });
   }
 
@@ -227,10 +264,21 @@
   }
 
   function applyPreset(themeId) {
+    currentThemeId = themeId;
+
+    if (themeId === 'default') {
+      // Re-load global custom settings
+      chrome.storage.local.get(['customSettings'], function(result) {
+        currentSettings = result.customSettings || {};
+        populateControls(currentSettings);
+        updatePresetActive('default');
+        saveAndApply();
+      });
+      return;
+    }
+
     var theme = themes.find(function(t) { return t.id === themeId; });
     if (!theme) return;
-
-    currentThemeId = themeId;
 
     // Merge theme colors into settings
     if (theme.colors) {
@@ -318,24 +366,21 @@
   // ===========================================
 
   function saveAndApply() {
-    var updates = {
-      activeTheme: currentThemeId,
-      customSettings: currentSettings
-    };
-
-    // If override is active, update the override instead of the global theme
     if (overrideActive && currentHost) {
       chrome.storage.local.get(['perSiteOverrides'], function(result) {
         var overrides = result.perSiteOverrides || {};
         overrides[currentHost] = { activeTheme: currentThemeId };
 
-        updates.perSiteOverrides = overrides;
-
-        chrome.storage.local.set(updates, function() {
+        chrome.storage.local.set({ perSiteOverrides: overrides }, function() {
           sendThemeToContent(currentSettings);
         });
       });
     } else {
+      // Saving globally
+      var updates = {
+        activeTheme: currentThemeId,
+        customSettings: currentSettings
+      };
       chrome.storage.local.set(updates, function() {
         sendThemeToContent(currentSettings);
       });
@@ -473,12 +518,11 @@
     detectCurrentTab();
     loadSettings();
     setupEventListeners();
-    loadPerSiteOverrides();
 
     // Re-detect tab when popup regains focus
     window.addEventListener('focus', function() {
       detectCurrentTab();
-      loadPerSiteOverrides();
+      loadSettings();
     });
   }
 

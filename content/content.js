@@ -209,23 +209,18 @@
     const DEBOUNCE_MS = 500;
 
     const observer = new MutationObserver(function(mutations) {
-      // Fast check: did the body class get removed?
+      // Check if our styles/classes were removed
       const siteClass = getSiteClass();
-      if (!document.body.classList.contains(siteClass)) {
-        document.body.classList.add(siteClass);
-      }
+      const root = document.documentElement;
+      const hasVars = !!root.style.getPropertyValue('--at-bg-color');
+      const hasClass = document.body.classList.contains(siteClass);
 
-      // Debounced check for CSS variables
-      if (debounceTimer) {
-        clearTimeout(debounceTimer);
-      }
-
-      debounceTimer = setTimeout(function() {
-        const root = document.documentElement;
-        if (!root.style.getPropertyValue('--at-bg-color')) {
+      if (!hasVars || !hasClass) {
+        if (debounceTimer) clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(function() {
           loadAndApplyTheme();
-        }
-      }, DEBOUNCE_MS);
+        }, DEBOUNCE_MS);
+      }
     });
 
     // Observe body for class changes and documentElement for CSS variables
