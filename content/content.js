@@ -207,34 +207,38 @@
    */
   function initMutationObserver() {
     let debounceTimer = null;
-    const DEBOUNCE_MS = 300;
+    const DEBOUNCE_MS = 500;
 
     const observer = new MutationObserver(function(mutations) {
-      // Clear existing debounce timer
+      // Fast check: did the body class get removed?
+      const siteClass = getSiteClass();
+      if (!document.body.classList.contains(siteClass)) {
+        document.body.classList.add(siteClass);
+      }
+
+      // Debounced check for CSS variables
       if (debounceTimer) {
         clearTimeout(debounceTimer);
       }
 
-      // Set new debounce timer
       debounceTimer = setTimeout(function() {
-        // Only re-apply if CSS variables were lost
         const root = document.documentElement;
-        const currentBg = root.style.getPropertyValue('--at-bg-color');
-        if (!currentBg) {
+        if (!root.style.getPropertyValue('--at-bg-color')) {
           loadAndApplyTheme();
         }
       }, DEBOUNCE_MS);
     });
 
-    // Observe body for subtree changes (catches React re-renders)
-    const targetNode = document.body || document.documentElement;
-    if (targetNode) {
-      observer.observe(targetNode, {
-        childList: true,
-        subtree: true,
-        attributes: false,
-      });
-    }
+    // Observe body for class changes and documentElement for CSS variables
+    observer.observe(document.body, {
+      attributes: true,
+      attributeFilter: ['class']
+    });
+
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['style']
+    });
   }
 
   // ===========================================
