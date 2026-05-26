@@ -1,0 +1,392 @@
+/* ===========================================
+   AI Themer — Popup Styles
+   Dark theme, 350x520px popup
+   =========================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --popup-bg: #1a1a2e;
+  --popup-text: #e0e0e0;
+  --popup-accent: #6c63ff;
+  --popup-card-bg: #16213e;
+  --popup-border: #2a2a4a;
+  --popup-hover: #0f3460;
+  --popup-danger: #e74c3c;
+  --popup-success: #2ecc71;
+  --popup-input-bg: #0f3460;
+  --popup-input-border: #3a3a5a;
+}
+
+html, body {
+  width: 350px;
+  min-height: 400px;
+  max-height: 520px;
+  overflow-y: auto;
+  background: var(--popup-bg);
+  color: var(--popup-text);
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+body::-webkit-scrollbar {
+  width: 6px;
+}
+
+body::-webkit-scrollbar-track {
+  background: var(--popup-bg);
+}
+
+body::-webkit-scrollbar-thumb {
+  background: var(--popup-border);
+  border-radius: 3px;
+}
+
+.container {
+  padding: 16px;
+}
+
+/* ===========================================
+   Header
+   =========================================== */
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--popup-border);
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--popup-text);
+  letter-spacing: -0.3px;
+}
+
+.version {
+  font-size: 11px;
+  color: #888;
+  background: var(--popup-card-bg);
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+/* ===========================================
+   Site Detector
+   =========================================== */
+
+.site-detector {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 14px;
+  padding: 8px 12px;
+  background: var(--popup-card-bg);
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.label {
+  color: #888;
+}
+
+.site-name {
+  color: var(--popup-accent);
+  font-weight: 600;
+}
+
+/* ===========================================
+   Sections
+   =========================================== */
+
+.section {
+  margin-bottom: 16px;
+}
+
+.section-title {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #999;
+  margin-bottom: 10px;
+}
+
+/* ===========================================
+   Theme Presets (Horizontal Scroll)
+   =========================================== */
+
+.preset-scroll {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  scroll-snap-type: x mandatory;
+}
+
+.preset-scroll::-webkit-scrollbar {
+  height: 4px;
+}
+
+.preset-scroll::-webkit-scrollbar-thumb {
+  background: var(--popup-border);
+  border-radius: 2px;
+}
+
+.preset-card {
+  flex: 0 0 90px;
+  height: 90px;
+  border-radius: 12px;
+  border: 2px solid var(--popup-border);
+  cursor: pointer;
+  scroll-snap-align: start;
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.preset-card:hover {
+  border-color: var(--popup-accent);
+  transform: translateY(-2px);
+}
+
+.preset-card.active {
+  border-color: var(--popup-accent);
+  box-shadow: 0 0 12px rgba(108, 99, 255, 0.3);
+}
+
+.preset-card .preset-name {
+  font-size: 10px;
+  font-weight: 600;
+  text-align: center;
+  padding: 2px 6px;
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 4px;
+  color: #fff;
+  max-width: 80px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.preset-card .preview-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  margin-bottom: 4px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+/* ===========================================
+   Color Picker Grid
+   =========================================== */
+
+.color-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.color-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.color-field label {
+  font-size: 11px;
+  color: #999;
+}
+
+.color-picker {
+  width: 100%;
+  height: 36px;
+  border: 1px solid var(--popup-input-border);
+  border-radius: 6px;
+  background: var(--popup-input-bg);
+  cursor: pointer;
+  padding: 2px;
+}
+
+.color-picker::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.color-picker::-webkit-color-swatch {
+  border: none;
+  border-radius: 4px;
+}
+
+/* ===========================================
+   Field Rows (font, image, opacity, bubble)
+   =========================================== */
+
+.field-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  gap: 8px;
+}
+
+.field-row label {
+  font-size: 12px;
+  color: #999;
+  flex-shrink: 0;
+  min-width: 90px;
+}
+
+.select-input {
+  flex: 1;
+  height: 32px;
+  background: var(--popup-input-bg);
+  color: var(--popup-text);
+  border: 1px solid var(--popup-input-border);
+  border-radius: 6px;
+  padding: 0 8px;
+  font-size: 12px;
+  cursor: pointer;
+  max-width: 200px;
+}
+
+.select-input:focus {
+  outline: none;
+  border-color: var(--popup-accent);
+}
+
+/* ===========================================
+   Buttons
+   =========================================== */
+
+.btn {
+  height: 32px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-secondary {
+  background: var(--popup-input-bg);
+  color: var(--popup-text);
+  border: 1px solid var(--popup-input-border);
+}
+
+.btn-secondary:hover {
+  background: var(--popup-hover);
+}
+
+.btn-small {
+  height: 24px;
+  padding: 0 8px;
+  font-size: 11px;
+}
+
+.btn-danger {
+  background: transparent;
+  color: var(--popup-danger);
+  border: 1px solid var(--popup-danger);
+}
+
+.btn-danger:hover {
+  background: rgba(231, 76, 60, 0.15);
+}
+
+/* ===========================================
+   Image Upload Row
+   =========================================== */
+
+.image-upload-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+}
+
+.file-name {
+  font-size: 11px;
+  color: #888;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100px;
+}
+
+/* ===========================================
+   Opacity Slider
+   =========================================== */
+
+.slider-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+}
+
+.slider {
+  flex: 1;
+  height: 4px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--popup-input-border);
+  border-radius: 2px;
+  outline: none;
+  max-width: 140px;
+}
+
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--popup-accent);
+  cursor: pointer;
+  border: 2px solid var(--popup-card-bg);
+}
+
+.slider-value {
+  font-size: 12px;
+  color: var(--popup-text);
+  min-width: 32px;
+  text-align: right;
+}
+
+/* ===========================================
+   Footer
+   =========================================== */
+
+.footer {
+  text-align: center;
+  padding-top: 10px;
+  border-top: 1px solid var(--popup-border);
+}
+
+.footer-text {
+  font-size: 11px;
+  color: #666;
+}
+
+/* ===========================================
+   Utility
+   =========================================== */
+
+.hidden {
+  display: none !important;
+}

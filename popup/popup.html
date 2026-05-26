@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Themer</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <h1 class="title">🎨 AI Themer</h1>
+      <span class="version">v1.0</span>
+    </header>
+
+    <!-- Site Detection -->
+    <div class="site-detector">
+      <span class="label">Configuring:</span>
+      <span id="current-site" class="site-name">Detecting...</span>
+    </div>
+
+    <!-- Theme Presets -->
+    <section class="section">
+      <h2 class="section-title">Theme Presets</h2>
+      <div class="preset-scroll" id="preset-scroll">
+        <!-- Presets populated by JS -->
+      </div>
+    </section>
+
+    <!-- Customization Panel -->
+    <section class="section">
+      <h2 class="section-title">Customize</h2>
+
+      <!-- Color Pickers -->
+      <div class="color-grid">
+        <div class="color-field">
+          <label for="bg-color">Background</label>
+          <input type="color" id="bg-color" class="color-picker" value="#343541">
+        </div>
+        <div class="color-field">
+          <label for="text-color">Text</label>
+          <input type="color" id="text-color" class="color-picker" value="#ececf1">
+        </div>
+        <div class="color-field">
+          <label for="accent-color">Accent</label>
+          <input type="color" id="accent-color" class="color-picker" value="#10a37f">
+        </div>
+        <div class="color-field">
+          <label for="chat-bg-color">Chat Bubble</label>
+          <input type="color" id="chat-bg-color" class="color-picker" value="#343541">
+        </div>
+      </div>
+
+      <!-- Font Family -->
+      <div class="field-row">
+        <label for="font-family">Font Family</label>
+        <select id="font-family" class="select-input">
+          <option value="system-ui, -apple-system, sans-serif">System UI</option>
+          <option value="'Inter', system-ui, sans-serif">Inter</option>
+          <option value="'Roboto', sans-serif">Roboto</option>
+          <option value="'Segoe UI', sans-serif">Segoe UI</option>
+          <option value="'Comic Sans MS', cursive, sans-serif">Comic Sans MS</option>
+          <option value="'Arial', sans-serif">Arial</option>
+          <option value="'Courier New', monospace">Courier New</option>
+          <option value="'Georgia', serif">Georgia</option>
+        </select>
+      </div>
+
+      <!-- Background Image -->
+      <div class="field-row">
+        <label>Background Image</label>
+        <div class="image-upload-row">
+          <button id="upload-bg-btn" class="btn btn-secondary">Upload Image</button>
+          <input type="file" id="bg-image-input" accept="image/*" style="display:none">
+          <span id="bg-image-name" class="file-name">No image</span>
+          <button id="clear-bg-btn" class="btn btn-small btn-danger" style="display:none">✕</button>
+        </div>
+      </div>
+
+      <!-- Opacity Slider -->
+      <div class="field-row">
+        <label for="bg-opacity">Opacity</label>
+        <div class="slider-row">
+          <input type="range" id="bg-opacity" class="slider" min="0" max="100" value="20">
+          <span id="opacity-value" class="slider-value">20%</span>
+        </div>
+      </div>
+
+      <!-- Bubble Style -->
+      <div class="field-row">
+        <label for="bubble-style">Bubble Style</label>
+        <select id="bubble-style" class="select-input">
+          <option value="modern">Modern</option>
+          <option value="rounded">Rounded</option>
+          <option value="squared">Squared</option>
+          <option value="pill">Pill</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <span class="footer-text">Changes apply instantly</span>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

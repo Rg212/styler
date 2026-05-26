@@ -1,0 +1,205 @@
+/* ===========================================
+   AI Themer — Base Theme Variables
+   All values are overridden by content.js at runtime
+   These are fallback defaults
+   =========================================== */
+
+:root {
+  --at-bg-color: #343541;
+  --at-text-color: #ececf1;
+  --at-accent-color: #10a37f;
+  --at-chat-bg: rgba(52, 53, 65, 0.9);
+  --at-font-family: system-ui, -apple-system, sans-serif;
+  --at-bubble-radius: 8px;
+  --at-bg-opacity: 0.2;
+}
+
+/* ===========================================
+   Background Image Layer
+   Fixed positioning creates full-viewport overlay
+   z-index: -1 ensures it stays behind everything
+   =========================================== */
+
+#ai-themer-bg-layer {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: -1 !important;
+  pointer-events: none !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  transition: opacity 0.3s ease !important;
+}
+
+/* ===========================================
+   Base Structural Overrides
+   Applied to all three supported sites
+   =========================================== */
+
+body {
+  background-color: var(--at-bg-color) !important;
+  color: var(--at-text-color) !important;
+  font-family: var(--at-font-family) !important;
+}
+
+/* Ensure main chat containers have semi-transparent backgrounds
+   so the background image bleeds through */
+main, [role="main"], .flex-1, .overflow-hidden {
+  background-color: transparent !important;
+}
+
+/* Textareas and input fields */
+textarea, input[type="text"] {
+  font-family: var(--at-font-family) !important;
+}
+
+/* ===========================================
+   AI Themer — Site-Specific Overrides
+   Unique selectors for each supported platform
+   =========================================== */
+
+/* ---------------------------------------
+   CHATGPT (chatgpt.com)
+   --------------------------------------- */
+
+/* Chat conversation turn bubbles */
+div[data-testid^="conversation-turn-"] {
+  background: var(--at-chat-bg) !important;
+  color: var(--at-text-color) !important;
+  border-radius: var(--at-bubble-radius) !important;
+  margin-bottom: 8px !important;
+}
+
+/* User message area */
+div[data-testid^="conversation-turn-"].group {
+  background: var(--at-chat-bg) !important;
+}
+
+/* Prompt textarea / input field */
+form textarea,
+div[contenteditable="true"] {
+  color: var(--at-text-color) !important;
+  background: var(--at-chat-bg) !important;
+  font-family: var(--at-font-family) !important;
+  border: 1px solid var(--at-accent-color) !important;
+  border-radius: var(--at-bubble-radius) !important;
+}
+
+/* Send button accent */
+button[data-testid="send-button"],
+button svg circle[fill="#10a37f"] {
+  color: var(--at-accent-color) !important;
+  fill: var(--at-accent-color) !important;
+}
+
+/* Sidebar background */
+nav {
+  background: var(--at-bg-color) !important;
+}
+
+/* Model selector / top bar */
+div[class*="sticky"] {
+  background: var(--at-bg-color) !important;
+}
+
+/* ---------------------------------------
+   CLAUDE (claude.ai)
+   --------------------------------------- */
+
+/* Main chat area background */
+body,
+div[class*="flex flex-col h-full"],
+div[class*="flex-col h-full"] {
+  background-color: var(--at-bg-color) !important;
+}
+
+/* Message content area */
+div[class*="prose"],
+div[class*="prose-sm"],
+div[class*="prose-base"] {
+  color: var(--at-text-color) !important;
+  font-family: var(--at-font-family) !important;
+}
+
+/* Code blocks in messages */
+div[class*="prose"] pre,
+div[class*="prose"] code {
+  background: rgba(0, 0, 0, 0.3) !important;
+  color: var(--at-text-color) !important;
+}
+
+/* User input area */
+div[contenteditable="true"],
+textarea {
+  color: var(--at-text-color) !important;
+  background: var(--at-chat-bg) !important;
+  font-family: var(--at-font-family) !important;
+  border-radius: var(--at-bubble-radius) !important;
+}
+
+/* Chat message container */
+div[class*="message"],
+div[class*="chat-message"] {
+  background: var(--at-chat-bg) !important;
+  border-radius: var(--at-bubble-radius) !important;
+}
+
+/* Accent elements (buttons, links) */
+button:not([class*="icon"]) {
+  color: var(--at-accent-color) !important;
+}
+
+a {
+  color: var(--at-accent-color) !important;
+}
+
+/* Sidebar / navigation */
+div[class*="sidebar"],
+nav {
+  background: var(--at-bg-color) !important;
+}
+
+/* ---------------------------------------
+   DEEPSEEK (chat.deepseek.com)
+   --------------------------------------- */
+
+/* Chat message containers */
+div[class*="chat-message"],
+div[class*="message-item"],
+div[class*="conversation-item"] {
+  background: var(--at-chat-bg) !important;
+  color: var(--at-text-color) !important;
+  border-radius: var(--at-bubble-radius) !important;
+}
+
+/* User input area */
+textarea,
+div[contenteditable="true"] {
+  color: var(--at-text-color) !important;
+  background: var(--at-chat-bg) !important;
+  font-family: var(--at-font-family) !important;
+  border: 1px solid var(--at-accent-color) !important;
+  border-radius: var(--at-bubble-radius) !important;
+}
+
+/* Send button */
+button[type="submit"],
+div[class*="send"] button,
+div[class*="submit"] button {
+  color: var(--at-accent-color) !important;
+}
+
+/* Sidebar */
+div[class*="sidebar"],
+aside {
+  background: var(--at-bg-color) !important;
+}
+
+/* Main content area */
+main,
+div[class*="main"] {
+  background-color: var(--at-bg-color) !important;
+}

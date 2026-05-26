@@ -1,0 +1,86 @@
+[
+  {
+    "id": "kawaii-pink",
+    "name": "Kawaii Pink",
+    "colors": {
+      "bgColor": "#ffe6f2",
+      "textColor": "#d63384",
+      "accentColor": "#ff69b4",
+      "chatBgColor": "rgba(255, 230, 242, 0.9)"
+    },
+    "fontFamily": "'Comic Sans MS', cursive, sans-serif",
+    "backgroundImage": "",
+    "bgOpacity": 0.15,
+    "bubbleStyle": "pill"
+  },
+  {
+    "id": "spider-verse",
+    "name": "Spider-Verse",
+    "colors": {
+      "bgColor": "#1a1a1a",
+      "textColor": "#ffffff",
+      "accentColor": "#e23636",
+      "chatBgColor": "rgba(26, 26, 26, 0.85)"
+    },
+    "fontFamily": "'Arial Black', sans-serif",
+    "backgroundImage": "",
+    "bgOpacity": 0.1,
+    "bubbleStyle": "modern"
+  },
+  {
+    "id": "dark-amoled",
+    "name": "AMOLED Dark",
+    "colors": {
+      "bgColor": "#000000",
+      "textColor": "#ffffff",
+      "accentColor": "#00ff88",
+      "chatBgColor": "rgba(0, 0, 0, 0.95)"
+    },
+    "fontFamily": "system-ui, -apple-system, sans-serif",
+    "backgroundImage": "",
+    "bgOpacity": 0.05,
+    "bubbleStyle": "modern"
+  },
+  {
+    "id": "ocean-blue",
+    "name": "Ocean Blue",
+    "colors": {
+      "bgColor": "#0a1628",
+      "textColor": "#e0f0ff",
+      "accentColor": "#4a9eff",
+      "chatBgColor": "rgba(10, 22, 40, 0.85)"
+    },
+    "fontFamily": "'Inter', system-ui, sans-serif",
+    "backgroundImage": "",
+    "bgOpacity": 0.15,
+    "bubbleStyle": "rounded"
+  },
+  {
+    "id": "synthwave",
+    "name": "Synthwave",
+    "colors": {
+      "bgColor": "#1a0033",
+      "textColor": "#ff6ec7",
+      "accentColor": "#00ffff",
+      "chatBgColor": "rgba(26, 0, 51, 0.88)"
+    },
+    "fontFamily": "'Courier New', monospace",
+    "backgroundImage": "",
+    "bgOpacity": 0.12,
+    "bubbleStyle": "pill"
+  },
+  {
+    "id": "forest-green",
+    "name": "Forest Green",
+    "colors": {
+      "bgColor": "#0d1f11",
+      "textColor": "#d4edda",
+      "accentColor": "#2ecc71",
+      "chatBgColor": "rgba(13, 31, 17, 0.88)"
+    },
+    "fontFamily": "'Georgia', serif",
+    "backgroundImage": "",
+    "bgOpacity": 0.1,
+    "bubbleStyle": "rounded"
+  }
+]
