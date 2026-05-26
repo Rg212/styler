@@ -39,6 +39,21 @@ var FALLBACK_THEMES = [
     id: 'ocean-blue', name: 'Ocean Blue',
     colors: { bgColor: '#0a1628', textColor: '#e0f0ff', accentColor: '#4a9eff', chatBgColor: 'rgba(10, 22, 40, 0.85)' },
     fontFamily: '\'Inter\', system-ui, sans-serif', backgroundImage: '', bgOpacity: 0.15, bubbleStyle: 'rounded'
+  },
+  {
+    id: 'nordic-frost', name: 'Nordic Frost',
+    colors: { bgColor: '#2e3440', textColor: '#eceff4', accentColor: '#88c0d0', chatBgColor: 'rgba(59, 66, 82, 0.9)' },
+    fontFamily: '\'Inter\', sans-serif', backgroundImage: '', bgOpacity: 0.05, bubbleStyle: 'modern'
+  },
+  {
+    id: 'cyberpunk-2077', name: 'Cyberpunk',
+    colors: { bgColor: '#000000', textColor: '#fcee0a', accentColor: '#00ff9f', chatBgColor: 'rgba(25, 25, 25, 0.9)' },
+    fontFamily: '\'Courier New\', monospace', backgroundImage: '', bgOpacity: 0.2, bubbleStyle: 'squared'
+  },
+  {
+    id: 'sepia-notebook', name: 'Sepia Notebook',
+    colors: { bgColor: '#f4ecd8', textColor: '#5b4636', accentColor: '#a67c52', chatBgColor: 'rgba(255, 255, 255, 0.6)' },
+    fontFamily: '\'Georgia\', serif', backgroundImage: '', bgOpacity: 0.1, bubbleStyle: 'rounded'
   }
 ];
 
@@ -47,7 +62,7 @@ var FALLBACK_THEMES = [
  * Loads themes from themes.json, falls back to FALLBACK_THEMES
  */
 function initializeDefaults() {
-  chrome.storage.local.get(['activeTheme', 'customSettings', 'themes'], function(result) {
+  chrome.storage.local.get(['activeTheme', 'customSettings', 'themes', 'perSiteOverrides'], function(result) {
     var updates = {};
 
     // Set default customSettings if not present
@@ -114,6 +129,16 @@ chrome.runtime.onConnect.addListener(function(port) {
   port.onDisconnect.addListener(function() {
     // Cleanup if needed
   });
+});
+
+chrome.runtime.onMessage.addListener(function(request, sender, sendResponse) {
+  if (request.type === 'reset-defaults') {
+    chrome.storage.local.clear(function() {
+      initializeDefaults();
+      sendResponse({ success: true });
+    });
+    return true;
+  }
 });
 
 /**

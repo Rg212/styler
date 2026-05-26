@@ -148,7 +148,7 @@ body::-webkit-scrollbar-thumb {
   border: 2px solid var(--popup-border);
   cursor: pointer;
   scroll-snap-align: start;
-  transition: all 0.2s ease;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -292,6 +292,12 @@ body::-webkit-scrollbar-thumb {
   background: var(--popup-hover);
 }
 
+.btn-secondary.active {
+  background: var(--popup-accent);
+  border-color: var(--popup-accent);
+  color: #fff;
+}
+
 .btn-small {
   height: 24px;
   padding: 0 8px;
@@ -299,13 +305,14 @@ body::-webkit-scrollbar-thumb {
 }
 
 .btn-danger {
-  background: transparent;
+  background: rgba(231, 76, 60, 0.1);
   color: var(--popup-danger);
   border: 1px solid var(--popup-danger);
 }
 
 .btn-danger:hover {
-  background: rgba(231, 76, 60, 0.15);
+  background: var(--popup-danger);
+  color: #fff;
 }
 
 /* ===========================================
@@ -376,6 +383,14 @@ body::-webkit-scrollbar-thumb {
   text-align: center;
   padding-top: 10px;
   border-top: 1px solid var(--popup-border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer-buttons {
+  display: flex;
+  justify-content: center;
 }
 
 .footer-text {

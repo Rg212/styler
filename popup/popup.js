@@ -38,6 +38,9 @@
     dom.bgImageInput = document.getElementById('bg-image-input');
     dom.bgImageName = document.getElementById('bg-image-name');
     dom.clearBgBtn = document.getElementById('clear-bg-btn');
+    dom.overrideContainer = document.getElementById('override-container');
+    dom.overrideToggle = document.getElementById('override-toggle');
+    dom.resetBtn = document.getElementById('reset-btn');
   }
 
   // ===========================================
@@ -73,13 +76,50 @@
   // ===========================================
 
   function loadSettings() {
-    chrome.storage.local.get(['activeTheme', 'customSettings', 'themes'], function(result) {
+    chrome.storage.local.get(['activeTheme', 'customSettings', 'themes', 'perSiteOverrides'], function(result) {
       themes = result.themes || [];
-      currentThemeId = result.activeTheme || 'default';
-      currentSettings = result.customSettings || {};
+      var globalThemeId = result.activeTheme || 'kawaii-pink';
+      var globalSettings = result.customSettings || {};
+      var overrides = result.perSiteOverrides || {};
 
-      renderPresets();
-      populateControls(currentSettings);
+      // Get current hostname from active tab URL to check for override
+      chrome.tabs.query({ active: true, currentWindow: true }, function(tabs) {
+        if (tabs && tabs.length > 0) {
+          var url = tabs[0].url || '';
+          currentHost = extractHostname(url);
+
+          if (currentHost && overrides[currentHost]) {
+            overrideActive = true;
+            currentThemeId = overrides[currentHost].activeTheme || globalThemeId;
+          } else {
+            overrideActive = false;
+            currentThemeId = globalThemeId;
+          }
+
+          // If current theme is a preset, load its settings
+          var theme = themes.find(function(t) { return t.id === currentThemeId; });
+          if (theme) {
+            currentSettings = JSON.parse(JSON.stringify(globalSettings));
+            if (theme.colors) {
+              currentSettings.bgColor = theme.colors.bgColor || currentSettings.bgColor;
+              currentSettings.textColor = theme.colors.textColor || currentSettings.textColor;
+              currentSettings.accentColor = theme.colors.accentColor || currentSettings.accentColor;
+              currentSettings.chatBgColor = theme.colors.chatBgColor || currentSettings.chatBgColor;
+            }
+            if (theme.fontFamily) currentSettings.fontFamily = theme.fontFamily;
+            if (theme.bgOpacity !== undefined) currentSettings.bgOpacity = theme.bgOpacity;
+            if (theme.bubbleStyle) currentSettings.bubbleStyle = theme.bubbleStyle;
+            if (theme.backgroundImage !== undefined) currentSettings.backgroundImage = theme.backgroundImage;
+          } else {
+            currentSettings = globalSettings;
+            currentThemeId = 'default';
+          }
+
+          renderPresets();
+          populateControls(currentSettings);
+          updateOverrideUI();
+        }
+      });
     });
   }
 
@@ -167,55 +207,20 @@
    * Update the override UI indicator
    */
   function updateOverrideUI() {
-    var indicator = document.getElementById('override-indicator');
-    var toggle = document.getElementById('override-toggle');
-    if (!indicator) return;
+    if (!dom.overrideContainer || !dom.overrideToggle) return;
 
     if (currentHost && isSupportedHost(currentHost)) {
-      indicator.style.display = 'flex';
+      dom.overrideContainer.style.display = 'flex';
       if (overrideActive) {
-        indicator.className = 'override-indicator active';
-        toggle.textContent = 'Disable per-site theme';
+        dom.overrideToggle.textContent = 'Disable per-site';
+        dom.overrideToggle.classList.add('active');
       } else {
-        indicator.className = 'override-indicator';
-        toggle.textContent = 'Use this theme only for ' + getSiteDisplayName(currentHost);
+        dom.overrideToggle.textContent = 'Enable for this site';
+        dom.overrideToggle.classList.remove('active');
       }
     } else {
-      indicator.style.display = 'none';
+      dom.overrideContainer.style.display = 'none';
     }
-  }
-
-  /**
-   * Create override UI elements in the popup
-   */
-  function createOverrideUI() {
-    // Check if already exists
-    if (document.getElementById('override-indicator')) return;
-
-    var section = document.querySelector('.section:last-child');
-    if (!section) return;
-
-    var container = document.createElement('div');
-    container.id = 'override-indicator';
-    container.className = 'override-indicator';
-    container.style.cssText = 'display:none; align-items:center; justify-content:space-between; padding:10px 12px; background:var(--popup-card-bg); border-radius:8px; margin-top:12px;';
-
-    var label = document.createElement('span');
-    label.style.cssText = 'font-size:12px; color:#999;';
-    label.textContent = 'Per-Site Theme';
-
-    var toggleBtn = document.createElement('button');
-    toggleBtn.id = 'override-toggle';
-    toggleBtn.className = 'btn btn-small btn-secondary';
-    toggleBtn.textContent = 'Use this theme only for...';
-
-    toggleBtn.addEventListener('click', function() {
-      togglePerSiteOverride(!overrideActive);
-    });
-
-    container.appendChild(label);
-    container.appendChild(toggleBtn);
-    section.appendChild(container);
   }
 
   // ===========================================
@@ -259,10 +264,21 @@
   }
 
   function applyPreset(themeId) {
+    currentThemeId = themeId;
+
+    if (themeId === 'default') {
+      // Re-load global custom settings
+      chrome.storage.local.get(['customSettings'], function(result) {
+        currentSettings = result.customSettings || {};
+        populateControls(currentSettings);
+        updatePresetActive('default');
+        saveAndApply();
+      });
+      return;
+    }
+
     var theme = themes.find(function(t) { return t.id === themeId; });
     if (!theme) return;
-
-    currentThemeId = themeId;
 
     // Merge theme colors into settings
     if (theme.colors) {
@@ -350,14 +366,25 @@
   // ===========================================
 
   function saveAndApply() {
-    // Save to storage
-    chrome.storage.local.set({
-      activeTheme: currentThemeId,
-      customSettings: currentSettings
-    }, function() {
-      // Send message to content script
-      sendThemeToContent(currentSettings);
-    });
+    if (overrideActive && currentHost) {
+      chrome.storage.local.get(['perSiteOverrides'], function(result) {
+        var overrides = result.perSiteOverrides || {};
+        overrides[currentHost] = { activeTheme: currentThemeId };
+
+        chrome.storage.local.set({ perSiteOverrides: overrides }, function() {
+          sendThemeToContent(currentSettings);
+        });
+      });
+    } else {
+      // Saving globally
+      var updates = {
+        activeTheme: currentThemeId,
+        customSettings: currentSettings
+      };
+      chrome.storage.local.set(updates, function() {
+        sendThemeToContent(currentSettings);
+      });
+    }
   }
 
   function sendThemeToContent(settings) {
@@ -378,6 +405,22 @@
   // ===========================================
 
   function setupEventListeners() {
+    // Override toggle
+    dom.overrideToggle.addEventListener('click', function() {
+      togglePerSiteOverride(!overrideActive);
+    });
+
+    // Reset button
+    dom.resetBtn.addEventListener('click', function() {
+      if (confirm('Are you sure you want to reset all settings to defaults?')) {
+        chrome.runtime.sendMessage({ type: 'reset-defaults' }, function() {
+          loadSettings();
+          // Also need to refresh content if possible
+          sendThemeToContent(currentSettings);
+        });
+      }
+    });
+
     // Color pickers
     dom.bgColor.addEventListener('input', function() {
       currentSettings.bgColor = dom.bgColor.value;
@@ -474,14 +517,12 @@
     cacheDom();
     detectCurrentTab();
     loadSettings();
-    createOverrideUI();
     setupEventListeners();
-    loadPerSiteOverrides();
 
     // Re-detect tab when popup regains focus
     window.addEventListener('focus', function() {
       detectCurrentTab();
-      loadPerSiteOverrides();
+      loadSettings();
     });
   }
 

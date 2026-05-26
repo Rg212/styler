@@ -47,12 +47,28 @@ body {
 
 /* Ensure main chat containers have semi-transparent backgrounds
    so the background image bleeds through */
-main, [role="main"], .flex-1, .overflow-hidden {
+main, [role="main"], .flex-1, .overflow-hidden, .bg-token-main-surface-primary,
+.at-site-chatgpt .bg-token-main-surface-primary {
   background-color: transparent !important;
 }
 
+/* Custom Scrollbar styling */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--at-bg-color);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--at-accent-color);
+  border-radius: 10px;
+  border: 3px solid var(--at-bg-color);
+}
+
 /* Textareas and input fields */
-textarea, input[type="text"] {
+textarea, input[type="text"], [contenteditable="true"] {
   font-family: var(--at-font-family) !important;
 }
 
@@ -65,22 +81,27 @@ textarea, input[type="text"] {
    CHATGPT (chatgpt.com)
    --------------------------------------- */
 
+/* Main background and containers */
+.at-site-chatgpt,
+.at-site-chatgpt body,
+.at-site-chatgpt #__next,
+.at-site-chatgpt .main-container,
+.at-site-chatgpt main {
+  background-color: var(--at-bg-color) !important;
+}
+
 /* Chat conversation turn bubbles */
-div[data-testid^="conversation-turn-"] {
+.at-site-chatgpt div[data-testid^="conversation-turn-"] {
   background: var(--at-chat-bg) !important;
   color: var(--at-text-color) !important;
   border-radius: var(--at-bubble-radius) !important;
-  margin-bottom: 8px !important;
-}
-
-/* User message area */
-div[data-testid^="conversation-turn-"].group {
-  background: var(--at-chat-bg) !important;
+  margin-bottom: 12px !important;
+  border: 1px solid rgba(255, 255, 255, 0.05) !important;
 }
 
 /* Prompt textarea / input field */
-form textarea,
-div[contenteditable="true"] {
+.at-site-chatgpt #prompt-textarea,
+.at-site-chatgpt div[contenteditable="true"] {
   color: var(--at-text-color) !important;
   background: var(--at-chat-bg) !important;
   font-family: var(--at-font-family) !important;
@@ -89,117 +110,135 @@ div[contenteditable="true"] {
 }
 
 /* Send button accent */
-button[data-testid="send-button"],
-button svg circle[fill="#10a37f"] {
+.at-site-chatgpt button[data-testid="send-button"],
+.at-site-chatgpt button svg circle {
   color: var(--at-accent-color) !important;
-  fill: var(--at-accent-color) !important;
+}
+
+.at-site-chatgpt button[data-testid="send-button"]:disabled {
+  opacity: 0.4;
+  background-color: transparent !important;
 }
 
 /* Sidebar background */
-nav {
-  background: var(--at-bg-color) !important;
+.at-site-chatgpt .gizmo-sidebar,
+.at-site-chatgpt nav,
+.at-site-chatgpt [class*="sidebar"],
+.at-site-chatgpt .bg-token-sidebar-surface-primary {
+  background-color: var(--at-bg-color) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.1) !important;
 }
 
-/* Model selector / top bar */
-div[class*="sticky"] {
-  background: var(--at-bg-color) !important;
+/* Top bar / Header */
+.at-site-chatgpt div[class*="sticky"],
+.at-site-chatgpt header,
+.at-site-chatgpt .sticky {
+  background-color: rgba(0, 0, 0, 0.3) !important;
+  backdrop-filter: blur(12px) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Code blocks ChatGPT */
+.at-site-chatgpt .bg-token-main-surface-secondary,
+.at-site-chatgpt pre {
+  background-color: rgba(0, 0, 0, 0.4) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
 }
 
 /* ---------------------------------------
    CLAUDE (claude.ai)
    --------------------------------------- */
 
-/* Main chat area background */
-body,
-div[class*="flex flex-col h-full"],
-div[class*="flex-col h-full"] {
+/* Main background */
+.at-site-claude,
+.at-site-claude body,
+.at-site-claude .flex.flex-col.h-full {
   background-color: var(--at-bg-color) !important;
 }
 
 /* Message content area */
-div[class*="prose"],
-div[class*="prose-sm"],
-div[class*="prose-base"] {
+.at-site-claude div[class*="prose"] {
   color: var(--at-text-color) !important;
   font-family: var(--at-font-family) !important;
 }
 
-/* Code blocks in messages */
-div[class*="prose"] pre,
-div[class*="prose"] code {
-  background: rgba(0, 0, 0, 0.3) !important;
-  color: var(--at-text-color) !important;
+/* Code blocks */
+.at-site-claude pre,
+.at-site-claude code {
+  background-color: rgba(0, 0, 0, 0.4) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
 }
 
 /* User input area */
-div[contenteditable="true"],
-textarea {
-  color: var(--at-text-color) !important;
-  background: var(--at-chat-bg) !important;
-  font-family: var(--at-font-family) !important;
+.at-site-claude div[contenteditable="true"],
+.at-site-claude .fieldset {
+  background-color: var(--at-chat-bg) !important;
+  border: 1px solid var(--at-accent-color) !important;
   border-radius: var(--at-bubble-radius) !important;
 }
 
 /* Chat message container */
-div[class*="message"],
-div[class*="chat-message"] {
-  background: var(--at-chat-bg) !important;
+.at-site-claude div[class*="ChatMessage"],
+.at-site-claude div[data-testid="chat-message"] {
+  background-color: var(--at-chat-bg) !important;
   border-radius: var(--at-bubble-radius) !important;
+  margin-bottom: 16px !important;
 }
 
-/* Accent elements (buttons, links) */
-button:not([class*="icon"]) {
+/* Accent elements */
+.at-site-claude a,
+.at-site-claude .text-accent-600 {
   color: var(--at-accent-color) !important;
 }
 
-a {
-  color: var(--at-accent-color) !important;
-}
-
-/* Sidebar / navigation */
-div[class*="sidebar"],
-nav {
-  background: var(--at-bg-color) !important;
+/* Sidebar */
+.at-site-claude div[class*="sidebar"],
+.at-site-claude nav {
+  background-color: var(--at-bg-color) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.1) !important;
 }
 
 /* ---------------------------------------
    DEEPSEEK (chat.deepseek.com)
    --------------------------------------- */
 
+.at-site-deepseek,
+.at-site-deepseek body {
+  background-color: var(--at-bg-color) !important;
+}
+
 /* Chat message containers */
-div[class*="chat-message"],
-div[class*="message-item"],
-div[class*="conversation-item"] {
-  background: var(--at-chat-bg) !important;
+.at-site-deepseek div[class*="message_"],
+.at-site-deepseek div[class*="item_"] {
+  background-color: var(--at-chat-bg) !important;
   color: var(--at-text-color) !important;
   border-radius: var(--at-bubble-radius) !important;
 }
 
 /* User input area */
-textarea,
-div[contenteditable="true"] {
+.at-site-deepseek textarea,
+.at-site-deepseek div[contenteditable="true"] {
+  background-color: var(--at-chat-bg) !important;
   color: var(--at-text-color) !important;
-  background: var(--at-chat-bg) !important;
-  font-family: var(--at-font-family) !important;
   border: 1px solid var(--at-accent-color) !important;
   border-radius: var(--at-bubble-radius) !important;
 }
 
 /* Send button */
-button[type="submit"],
-div[class*="send"] button,
-div[class*="submit"] button {
-  color: var(--at-accent-color) !important;
+.at-site-deepseek div[class*="send_button"] {
+  background-color: var(--at-accent-color) !important;
+  border-radius: 50% !important;
 }
 
 /* Sidebar */
-div[class*="sidebar"],
-aside {
-  background: var(--at-bg-color) !important;
+.at-site-deepseek div[class*="sidebar"],
+.at-site-deepseek aside {
+  background-color: var(--at-bg-color) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.1) !important;
 }
 
 /* Main content area */
-main,
-div[class*="main"] {
-  background-color: var(--at-bg-color) !important;
+.at-site-deepseek main,
+.at-site-deepseek div[class*="chat_"] {
+  background-color: transparent !important;
 }
